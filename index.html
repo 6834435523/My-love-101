@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Surprise for My Love</title>
+  <title>Happy New Year My Love</title>
   <style>
     body {
       margin: 0;
@@ -13,210 +13,169 @@
       text-align: center;
       overflow-x: hidden;
     }
-    .page {
-      display: none;
-      min-height: 100vh;
-      padding: 40px 20px;
-      animation: fadeIn 0.8s ease;
+    .page { display: none; min-height: 100vh; padding: 40px 20px; animation: fadeIn 0.8s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    h1, h2 { color: #ff5c8a; }
+    .card { background: white; max-width: 520px; margin: 30px auto; padding: 25px; border-radius: 24px; box-shadow: 0 15px 30px rgba(0,0,0,0.12); }
+    img, video { max-width: 100%; border-radius: 18px; margin-top: 15px; }
+    .slider { position: relative; overflow: hidden; border-radius: 18px; margin-top: 15px; }
+    .slides { display: flex; width: 100%; animation: slideShow 18s infinite; }
+    .slides img { width: 100%; flex-shrink: 0; }
+    @keyframes slideShow {
+      0% { transform: translateX(0); }
+      20% { transform: translateX(0); }
+      25% { transform: translateX(-100%); }
+      45% { transform: translateX(-100%); }
+      50% { transform: translateX(-200%); }
+      70% { transform: translateX(-200%); }
+      75% { transform: translateX(-300%); }
+      100% { transform: translateX(-300%); }
     }
-    .page.active {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    h1, h2 {
-      color: #ff5c8a;
-    }
-    .card {
-      background: white;
-      max-width: 520px;
-      margin: 30px auto;
-      padding: 25px;
-      border-radius: 24px;
-      box-shadow: 0 15px 30px rgba(0,0,0,0.12);
-    }
-    img, video {
-      max-width: 100%;
-      border-radius: 18px;
-      margin-top: 15px;
-    }
-    button {
-      margin-top: 25px;
-      padding: 12px 30px;
-      font-size: 16px;
-      border: none;
-      border-radius: 30px;
-      background: linear-gradient(135deg,#ff5c8a,#ff8fb3);
-      color: white;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    button:hover {
-      transform: scale(1.05);
-    }
-    .floating-heart {
-      position: fixed;
-      bottom: -20px;
-      font-size: 20px;
-      animation: floatUp 6s linear infinite;
-      opacity: 0.7;
-    }
-    @keyframes floatUp {
-      from { transform: translateY(0); opacity: 0.8; }
-      to { transform: translateY(-110vh); opacity: 0; }
-    }
+    button { margin-top: 25px; padding: 12px 30px; font-size: 16px; border: none; border-radius: 30px; background: linear-gradient(135deg,#ff5c8a,#ff8fb3); color: white; cursor: pointer; }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 240px; margin: 0 auto; }
+    .floating-heart { position: fixed; bottom: -20px; font-size: 20px; animation: floatUp 6s linear infinite; opacity: 0.7; pointer-events: none; }
+    @keyframes floatUp { from { transform: translateY(0); opacity: 0.8; } to { transform: translateY(-110vh); opacity: 0; } }
+    .replay { margin-top: 20px; background: #ffd6e5; color: #ff5c8a; }
   </style>
 </head>
 <body>
 
-  <!-- PAGE 0: Password (Button Input) -->
-  <div class="page active" id="page0">
-    <div class="card">
-      <h1>Happy New Year 🎆</h1>
-      <p>ขอบคุณทุกอย่างที่ผ่านมา และขอให้เราอยู่ด้วยกันต่อไป</p>
-      <img src="images/anniversary.jpeg"/>
-      <p style="margin-top:15px;">ใส่วันครบรอบของเรา</p>
-      <div id="display" style="font-size:26px;margin:12px 0;letter-spacing:6px;">♡♡♡♡</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:240px;margin:0 auto;">
-        <button onclick="press('1')">1</button>
-        <button onclick="press('2')">2</button>
-        <button onclick="press('3')">3</button>
-        <button onclick="press('4')">4</button>
-        <button onclick="press('5')">5</button>
-        <button onclick="press('6')">6</button>
-        <button onclick="press('7')">7</button>
-        <button onclick="press('8')">8</button>
-        <button onclick="press('9')">9</button>
-        <button onclick="clearCode()">⌫</button>
-        <button onclick="press('0')">0</button>
-        <button onclick="checkPassword()">✔</button>
-      </div>
-      <p id="error" style="color:red;display:none;margin-top:10px;">ยังไม่ใช่วันสำคัญของเรานะ 💔</p>
+<div class="page active" id="page0">
+  <div class="card">
+    <h1>Happy New Year 🎆</h1>
+    <p>ขอบคุณทุกอย่างที่ผ่านมา และขอให้เราอยู่ด้วยกันต่อไป</p>
+    <img src="images/anniversary.jpeg">
+    <p style="margin-top:15px;">ใส่วันครบรอบของเรา</p>
+    <div id="display" style="font-size:26px;letter-spacing:6px;">♡♡♡♡</div>
+    <div class="keypad">
+      <button onclick="press('1')">1</button><button onclick="press('2')">2</button><button onclick="press('3')">3</button>
+      <button onclick="press('4')">4</button><button onclick="press('5')">5</button><button onclick="press('6')">6</button>
+      <button onclick="press('7')">7</button><button onclick="press('8')">8</button><button onclick="press('9')">9</button>
+      <button onclick="clearCode()">⌫</button><button onclick="press('0')">0</button><button onclick="checkPassword()">✔</button>
     </div>
+    <p id="error" style="color:red;display:none;">ยังไม่ใช่วันสำคัญของเรานะ 💔</p>
   </div>
+</div>
 
-  <!-- PAGE 1: Welcome -->
-  <div class="page" id="page1">
-    <div class="card">
-      <h1>เริ่มต้นปีใหม่ไปด้วยกันนะ 🎇</h1>
-      <p>ขอบคุณที่ยังจับมือกันอยู่จนถึงวันนี้</p>
-      <img src="images/newyear1.jpg" />
-      <button onclick="nextPage(2)">ไปต่อ</button>
-    </div>
+<div class="page" id="page1">
+  <div class="card">
+    <h1>เริ่มต้นปีใหม่ไปด้วยกัน 🎇</h1>
+    <p>ขอบคุณที่ยังจับมือกันอยู่</p>
+    <div class="slider"><div class="slides">
+      <img src="images/newyear1.jpg">
+      <img src="images/memory1.jpg">
+      <img src="images/memory2.jpeg">
+      <img src="images/newyear2.jpg">
+      <img src="images/final.jpg">
+    </div></div>
+    <button onclick="nextPage(2)">ไปต่อ</button>
   </div>
+</div>
 
-  <!-- PAGE 2: Video / Slideshow -->
-  <div class="page" id="page2">
-    <div class="card">
-      <h1>ความทรงจำของเรา 🎥</h1>
-      <p>ทุกภาพ ทุกเสียง คือเรื่องราวของเรา</p>
-      <video controls style="width:100%;border-radius:15px;">
-        <source src="images/memory.mov" type="video/mp4" />
-      </video>
-      <button onclick="nextPage(3)">ยังมีอีก</button>
-    </div>
+<div class="page" id="page2">
+  <div class="card">
+    <h1>ความทรงจำของเรา 🎥</h1>
+    <video autoplay muted loop playsinline controls>
+      <source src="images/memory.mov" type="video/quicktime">
+    </video>
+    <button onclick="nextPage(3)">ต่อไป</button>
   </div>
+</div>
 
-  <!-- PAGE 3: Little Thanks -->
-  <div class="page" id="page3">
-    <div class="card">
-      <h2>ขอบคุณเรื่องเล็ก ๆ 🤍</h2>
-      <p>ขอบคุณที่ไม่เคยปล่อยมือกันง่าย ๆ</p>
-      <img src="images/memory1.jpg" />
-      <button onclick="nextPage(4)">ต่อไป</button>
-    </div>
+<div class="page" id="page3">
+  <div class="card">
+    <h2>ขอบคุณเรื่องเล็ก ๆ 🤍</h2>
+    <img src="images/memory1.jpg">
+    <button onclick="nextPage(4)">ต่อไป</button>
   </div>
+</div>
 
-  <!-- PAGE 4: Big Thanks -->
-  <div class="page" id="page4">
-    <div class="card">
-      <h2>ขอบคุณเรื่องสำคัญ ❤️</h2>
-      <p>ขอบคุณที่เป็นพื้นที่ปลอดภัยให้กันเสมอ</p>
-      <img src="images/memory2.jpeg" />
-      <button onclick="nextPage(5)">อีกนิดนึง</button>
-    </div>
+<div class="page" id="page4">
+  <div class="card">
+    <h2>ขอบคุณเรื่องสำคัญ ❤️</h2>
+    <img src="images/memory2.jpeg">
+    <button onclick="nextPage(5)">ต่อไป</button>
   </div>
+</div>
 
-  <!-- PAGE 5: Wish -->
-  <div class="page" id="page5">
-    <div class="card">
-      <h2>คำอธิษฐานปีใหม่ ✨</h2>
-      <p>ขอให้ปีนี้ใจดีกับเรา และเรายังใจดีกันเหมือนเดิม</p>
-      <img src="images/newyear2.jpg" />
-      <button onclick="nextPage(6)">สุดท้ายแล้ว</button>
-    </div>
+<div class="page" id="page5">
+  <div class="card">
+    <h2>คำอธิษฐานปีใหม่ ✨</h2>
+    <img src="images/newyear2.jpg">
+    <button onclick="nextPage(6)">สุดท้าย</button>
   </div>
+</div>
 
-  <!-- PAGE 6: Wishes -->
-  <div class="page" id="page6">
-    <div class="card">
-      <h1>ขอให้อยู่ด้วยกันทุกเทศกาล 🎁</h1>
-      <p>ไม่ใช่แค่ปีนี้ แต่ทุกปีต่อจากนี้</p>
-      <img src="images/final.jpg" />
-    </div>
+<div class="page" id="page6">
+  <div class="card">
+    <h1>ขอให้อยู่ด้วยกันทุกเทศกาล 🎁</h1>
+    <p>ไม่ใช่แค่ปีนี้ แต่ทุกปีต่อจากนี้</p>
+    <img src="images/final.jpg">
+    <button class="replay" onclick="restart()">ดูใหม่อีกครั้ง</button>
   </div>
+</div>
 
-  <div class="page" id="page3">
-    <div class="card">
-      <h2>คำขอจากใจ</h2>
-      <p>ขอให้เราได้อยู่ด้วยกันในทุกเทศกาล ทุกปี ต่อจากนี้ไป</p>
-      <img src="images/final.jpg" />
-    </div>
-  </div>
+<audio id="bgm" src="audio/love.mp3" loop></audio>
 
-  <script>
-    const correctPassword = "1910"; // 🔑 วันครบรอบ (วัน+เดือน)
-    let inputCode = "";
+<script>
+  const correctPassword = "1910";
+  let inputCode = "";
 
-    function press(num) {
-      if (inputCode.length < 4) {
-        inputCode += num;
-        updateDisplay();
-      }
-    }
-
-    function updateDisplay() {
-      const hearts = '❤️'.repeat(inputCode.length);
-      document.getElementById('display').innerText = hearts.padEnd(4, '♡');
-    }
-
-    function clearCode() {
-      inputCode = inputCode.slice(0, -1);
+  function press(num) {
+    if (inputCode.length < 4) {
+      inputCode += num;
       updateDisplay();
     }
+  }
 
-    function checkPassword() {
-      if (inputCode === correctPassword) {
-        nextPage(1);
-        startHearts();
-      } else {
-        document.getElementById('error').style.display = 'block';
-        inputCode = "";
-        updateDisplay();
-      }
-    }
+  function updateDisplay() {
+    document.getElementById('display').innerText = '❤️'.repeat(inputCode.length).padEnd(4, '♡');
+  }
 
-    function nextPage(pageNumber) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page' + pageNumber).classList.add('active');
-      window.scrollTo(0, 0);
-    }
+  function clearCode() {
+    inputCode = inputCode.slice(0, -1);
+    updateDisplay();
+  }
 
-    // floating hearts effect
-    function startHearts() {
-      setInterval(() => {
-        const heart = document.createElement('div');
-        heart.className = 'floating-heart';
-        heart.innerText = '❤️';
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.fontSize = (16 + Math.random() * 20) + 'px';
-        document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 6000);
-      }, 400);
+  function checkPassword() {
+    if (inputCode === correctPassword) {
+      nextPage(1);
+      startHearts();
+      const bgm = document.getElementById('bgm');
+      if (bgm) bgm.play().catch(()=>{});
+    } else {
+      document.getElementById('error').style.display = 'block';
+      inputCode = "";
+      updateDisplay();
     }
-  </script>
+  }
+
+  function nextPage(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  function startHearts() {
+    setInterval(() => {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.innerText = '❤️';
+      h.style.left = Math.random() * 100 + 'vw';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }, 500);
+  }
+
+  function restart() {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page0').classList.add('active');
+    inputCode = "";
+    updateDisplay();
+    window.scrollTo(0,0);
+  }
+</script>
 
 </body>
 </html>
